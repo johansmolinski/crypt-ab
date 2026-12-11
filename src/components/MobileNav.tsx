@@ -7,7 +7,7 @@ interface MobileNavProps {
   onNavigate: (section: string) => void;
 }
 
-const navKeys = ["home", "services", "about", "contact"] as const;
+const navKeys = ["home", "services", "about", "korsord", "contact"] as const;
 
 const MobileNav = ({ activeSection, onNavigate }: MobileNavProps) => {
   const { t } = useLanguage();
@@ -27,7 +27,7 @@ const MobileNav = ({ activeSection, onNavigate }: MobileNavProps) => {
         <LanguageSelector />
       </div>
       <nav className="flex border-t border-border">
-        {navKeys.map((id) => (
+        {navKeys.filter((id) => t.nav[id] !== undefined).map((id) => (
           <button
             key={id}
             onClick={() => onNavigate(id)}

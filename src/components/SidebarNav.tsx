@@ -8,17 +8,20 @@ interface SidebarNavProps {
   onNavigate: (section: string) => void;
 }
 
-const navKeys = ["home", "services", "about", "contact"] as const;
+const navKeys = ["home", "services", "about", "korsord", "contact"] as const;
 
 const SidebarNav = ({ activeSection, onNavigate }: SidebarNavProps) => {
   const { setStatusText, resetStatus } = useStatus();
   const { t } = useLanguage();
 
-  const navItems = navKeys.map((id) => ({
-    id,
-    label: t.nav[id],
-    statusAction: t.status.navigate[id],
-  }));
+  // Entries without a translation (e.g. Korsord in English) are left out.
+  const navItems = navKeys
+    .filter((id) => t.nav[id] !== undefined)
+    .map((id) => ({
+      id,
+      label: t.nav[id],
+      statusAction: t.status.navigate[id] ?? t.status.default,
+    }));
 
   return (
     <aside className="hidden lg:flex lg:flex-col lg:justify-between lg:w-[30vw] lg:fixed lg:top-0 lg:left-0 lg:h-screen lg:border-r lg:border-border lg:p-8 lg:pb-10">

@@ -1,10 +1,10 @@
 export type Language = "en" | "sv";
 
 type TranslationSet = {
-  nav: { home: string; services: string; about: string; contact: string };
+  nav: { home: string; services: string; about: string; korsord?: string; contact: string };
   status: {
     default: string;
-    navigate: { home: string; services: string; about: string; contact: string };
+    navigate: { home: string; services: string; about: string; korsord?: string; contact: string };
     contact: { initiate: string; transmit: string; queued: string; nameInput: string; emailInput: string; messageInput: string };
     lang: { en: string; sv: string };
   };
@@ -140,6 +140,7 @@ export const translations: Record<Language, TranslationSet> = {
       home: "Hem",
       services: "Tjänster",
       about: "Om oss",
+      korsord: "Korsord",
       contact: "Kontakt",
     },
     status: {
@@ -148,6 +149,7 @@ export const translations: Record<Language, TranslationSet> = {
         home: "NAVIGERA: HEM",
         services: "NAVIGERA: TJÄNSTER",
         about: "NAVIGERA: OM OSS",
+        korsord: "NAVIGERA: KORSORD",
         contact: "ÅTGÄRD: INITIERA_KONTAKT",
       },
       contact: {
